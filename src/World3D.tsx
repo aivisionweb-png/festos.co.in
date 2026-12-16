@@ -65,7 +65,7 @@ export default function World3D() {
       if(keys.has(' ')&&onGround){velocityY=8;onGround=false}velocityY-=22*dt;player.position.y+=velocityY*dt;if(player.position.y<=0){player.position.y=0;velocityY=0;onGround=true}
       const target=new THREE.Vector3(player.position.x,player.position.y+2.1,player.position.z);const offset=new THREE.Vector3(Math.sin(yaw)*10,6,Math.cos(yaw)*10);camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target)
       crowd.forEach((g,i)=>{g.rotation.z=Math.sin(clock.elapsedTime*2+i)*.08;g.position.y=Math.abs(Math.sin(clock.elapsedTime*2.4+i))*0.12})
-      wheel.rotation.z=clock.elapsedTime*.16;beams.forEach((b,i)=>{b.rotation.y=Math.sin(clock.elapsedTime*.7+i)*.45;b.material.opacity=.07+Math.abs(Math.sin(clock.elapsedTime*2+i))*.1})
+      wheel.rotation.z=clock.elapsedTime*.16;beams.forEach((b,i)=>{b.rotation.y=Math.sin(clock.elapsedTime*.7+i)*.45;const beamMaterial=b.material as THREE.MeshBasicMaterial;beamMaterial.opacity=.07+Math.abs(Math.sin(clock.elapsedTime*2+i))*.1})
       renderer.render(scene,camera)
     };animate()
     return()=>{cancelAnimationFrame(frame);ro.disconnect();window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);renderer.domElement.removeEventListener('pointerdown',start);renderer.domElement.removeEventListener('pointermove',pointer);renderer.domElement.removeEventListener('pointerup',end);renderer.dispose();host.removeChild(renderer.domElement);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const m=o.material;if(Array.isArray(m))m.forEach(x=>x.dispose());else m.dispose()}})}
