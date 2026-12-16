@@ -5,7 +5,6 @@ import './world.css'
 export default function World3D() {
   const mount = useRef<HTMLDivElement>(null)
   const [started,setStarted] = useState(false)
-  const [hint,setHint] = useState('WASD to move · Drag to look · Shift to sprint')
   useEffect(()=>{
     const host=mount.current
     if(!host) return
@@ -28,7 +27,6 @@ export default function World3D() {
     // Main stage, truss, screens and animated light beams
     box(22,1.1,8,dark,0,1,-29); box(24,.45,1,lime,0,4.2,-32)
     box(18,7,.8,steel,0,4.2,-33); box(12,4,.35,mat('#203d37',.25),0,4.4,-32.45)
-    const sign=box(7,.9,.18,lime,0,6.6,-32.1)
     const letters=new THREE.Mesh(new THREE.BoxGeometry(4,.24,.08),dark); letters.position.set(0,6.6,-31.98);scene.add(letters)
     for(let x=-11;x<=11;x+=22){box(.5,9,.5,steel,x,4.5,-32);box(1,.3,1,lime,x,9,-32)}
     const beams:THREE.Mesh[]=[]
@@ -76,6 +74,6 @@ export default function World3D() {
     <div className="world-canvas" ref={mount}/>
     <div className="world-hud"><div className="world-brand"><b>FESTOS</b><span>FESTIVAL GROUNDS · LIVE</span></div><div className="world-objective"><small>YOUR OBJECTIVE</small><strong>Explore the grounds</strong><span>Find the stage. Feel the crowd.</span></div><div className="world-controls"><kbd>W A S D</kbd> MOVE <kbd>SHIFT</kbd> SPRINT <kbd>SPACE</kbd> JUMP <kbd>DRAG</kbd> LOOK</div></div>
     {!started&&<div className="world-start"><span>SEASON 01 · AHMEDABAD</span><h1>THE NIGHT<br/><em>IS YOURS.</em></h1><p>Step into your festival. The crowd is waiting.</p><button onClick={()=>setStarted(true)}>ENTER FESTIVAL <b>→</b></button></div>}
-    <div className="world-bottom"><span><i/> LIVE WORLD</span><span>WHEEL · FOOD COURT · MAIN STAGE</span><button onClick={()=>setHint('Explore the venue and come back to manage your next show.')}>MISSION LOG</button></div>
+    <div className="world-bottom"><span><i/> LIVE WORLD</span><span>WHEEL · FOOD COURT · MAIN STAGE</span><button onClick={()=>setStarted(false)}>MISSION LOG</button></div>
   </div>
 }
