@@ -10,7 +10,8 @@ const initialUpgrades:Upgrade[] = [
  {id:'marketing',name:'Marketing',detail:'Reach more fans before showtime',cost:700,icon:Megaphone,level:1,max:5},
 ]
 const artists=[{name:'DJ NOVA',genre:'Electronic · Headliner',fee:1800,pop:26},{name:'THE MIDNIGHTS',genre:'Indie · Live band',fee:1300,pop:20},{name:'RHEA RAY',genre:'Pop · Vocalist',fee:1100,pop:17},{name:'BASS CULTURE',genre:'Techno · Underground',fee:900,pop:14}]
-const fmt=(n:number)=>'$'+Math.round(n).toLocaleString('en-US')export default function App(){
+const fmt=(n:number)=>'$'+Math.round(n).toLocaleString('en-US')
+export default function App(){
  const [cash,setCash]=useState(5000),[day,setDay]=useState(1),[fans,setFans]=useState(0),[rep,setRep]=useState(42),[tickets,setTickets]=useState(0),[careerTickets,setCareerTickets]=useState(0),[ticketPrice,setTicketPrice]=useState(35),[artist,setArtist]=useState<number|null>(null),[upgrades,setUpgrades]=useState(initialUpgrades),[log,setLog]=useState<string[]>(['Welcome to FESTOS. Your first festival starts now.','Build your venue, book an artist and sell out the show.']),[running,setRunning]=useState(false),[showGuide,setShowGuide]=useState(false),[lastProfit,setLastProfit]=useState(0)
  const capacity=120+upgrades.find(u=>u.id==='stage')!.level*70
  const reach=Math.round(90+upgrades.find(u=>u.id==='marketing')!.level*42+rep*1.2)
