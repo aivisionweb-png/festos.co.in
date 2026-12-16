@@ -76,7 +76,7 @@ const csvDownload = (filename:string, rows:string[][]) => {
 function downloadReport(events:EventItem[]) {
  csvDownload('festos-event-report.csv',[['Event','Category','Date','Status','Guests','Budget (INR)','Revenue (INR)','Spent (INR)'],...events.map(e=>[e.name,e.type,e.date,e.status,String(e.guests),String(e.budget),String(e.revenue),String(e.spent)])])
 }
-function ModuleHeading({eyebrow,title,subtitle,onAdd,action}:{eyebrow:string;title:string;subtitle:string;onAdd:()=>void;action:string}) {
+function ModuleHeading({eyebrow,title,subtitle,onAdd,action}:{eyebrow:string;title:React.ReactNode;subtitle:string;onAdd:()=>void;action:string}) {
  return <div className="welcome-row compact-welcome"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p className="page-subtitle">{subtitle}</p></div><button className="button-primary" onClick={onAdd}><Plus size={16}/>{action}</button></div>
 }
 function GuestsModule({notify}:{notify:(s:string)=>void}) {
